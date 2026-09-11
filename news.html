@@ -23,11 +23,21 @@
     .nw-title em { color:var(--lime);font-style:normal; }
     .nw-count { font-family:var(--font-mono);font-size:0.6rem;color:var(--gray-3);letter-spacing:0.12em;padding-bottom:0.4rem; }
 
-    .nw-filter { display:flex;gap:0.5rem;padding:1.25rem 5vw;border-bottom:1px solid var(--gray-2);overflow-x:auto;scrollbar-width:none; }
+    .nw-filter-bar { display:flex;align-items:center;gap:1rem;padding:1.25rem 5vw;border-bottom:1px solid var(--gray-2); }
+    .nw-filter { display:flex;gap:0.5rem;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0; }
     .nw-filter::-webkit-scrollbar { display:none; }
     .nw-pill { font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray-3);padding:0.45rem 1rem;border:1px solid var(--gray-2);border-radius:var(--r-pill);background:none;cursor:pointer;white-space:nowrap;transition:all 0.2s; }
     .nw-pill.active { color:var(--void);background:var(--lime);border-color:var(--lime); }
     .nw-pill:hover:not(.active) { color:var(--white);border-color:rgba(245,242,238,0.3); }
+    .nw-select-wrap { position:relative;flex-shrink:0; }
+    .nw-select { font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray-3);padding:0.45rem 2rem 0.45rem 1rem;border:1px solid var(--gray-2);border-radius:var(--r-pill);background:none;cursor:pointer;white-space:nowrap;transition:all 0.2s;appearance:none;-webkit-appearance:none;-moz-appearance:none;max-width:44vw; }
+    .nw-select:hover { color:var(--white);border-color:rgba(245,242,238,0.3); }
+    .nw-select:focus { outline:none;border-color:var(--lime);color:var(--white); }
+    .nw-select.active { color:var(--void);background:var(--lime);border-color:var(--lime); }
+    .nw-select option { background:var(--void);color:var(--white); }
+    .nw-select-wrap::after { content:'▾';position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:0.6rem;color:var(--gray-3);pointer-events:none;transition:color 0.2s; }
+    .nw-select-wrap:has(.nw-select:hover)::after { color:var(--white); }
+    .nw-select-wrap:has(.nw-select.active)::after { color:var(--void); }
 
     .cat { display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:0.56rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.28rem 0.75rem;border-radius:var(--r-pill);width:fit-content;border:1px solid rgba(245,242,238,0.2);color:rgba(245,242,238,0.7);background:rgba(245,242,238,0.06); }
     .cat.brand { background:rgba(232,200,64,0.1);border-color:rgba(232,200,64,0.3);color:#e8c840; }
@@ -124,6 +134,9 @@
       .feat-overlay { padding: 1rem 1.25rem 1rem; }
       .feat-read { display: none; }
       .nw-card { width: 260px; }
+      .nw-filter-bar { flex-wrap: wrap; }
+      .nw-select { max-width: none; }
+      .nw-select-wrap { flex-shrink: 1; width: 100%; }
     }
   </style>
 </head>
@@ -169,12 +182,29 @@
     <div class="nw-count">31 entries</div>
   </div>
 
-  <div class="nw-filter">
-    <button class="nw-pill active" data-filter="all">All</button>
-    <button class="nw-pill" data-filter="news">News</button>
-    <button class="nw-pill" data-filter="result">Result</button>
-    <button class="nw-pill" data-filter="event">Event</button>
-    <button class="nw-pill" data-filter="media">Media</button>
+  <div class="nw-filter-bar">
+    <div class="nw-filter">
+      <button class="nw-pill active" data-filter="all">All</button>
+      <button class="nw-pill" data-filter="news">News</button>
+      <button class="nw-pill" data-filter="result">Result</button>
+      <button class="nw-pill" data-filter="event">Event</button>
+      <button class="nw-pill" data-filter="media">Media</button>
+    </div>
+    <div class="nw-select-wrap">
+      <select class="nw-select" id="athleteFilter" aria-label="アスリートで絞り込む">
+        <option value="all">All Athletes</option>
+        <option value="Takeru Otsuka">大塚 健</option>
+        <option value="Miyabi Onitsuka">鬼塚 雅</option>
+        <option value="Cool Wakushima">Cool Wakushima</option>
+        <option value="Ayu Nakada">仲田 歩夢</option>
+        <option value="Gunjo Shiji">志治 群青</option>
+        <option value="Yuki Kishi">岸 勇希</option>
+        <option value="Luna Hoshino">星野 瑠菜</option>
+        <option value="Haruki Takeuchi">竹内 悠貴</option>
+        <option value="Takuma Sugi">杉 匠真</option>
+        <option value="Naru Nishimoto">西本 成良</option>
+      </select>
+    </div>
   </div>
 
   <!-- FEATURED: Miyabi Onitsuka × Saga Toyota -->
@@ -243,7 +273,7 @@
 
   <div class="nw-track">
 
-    <a href="news/hoshino-mynavi-cup-2026.html" class="nw-card" data-cat="result">
+    <a href="news/hoshino-mynavi-cup-2026.html" class="nw-card" data-cat="result" data-athlete="Luna Hoshino">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/luna-0910.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -255,7 +285,7 @@
       </div>
     </a>
 
-    <a href="news/takeuchi-nz-win-2026.html" class="nw-card" data-cat="result">
+    <a href="news/takeuchi-nz-win-2026.html" class="nw-card" data-cat="result" data-athlete="Haruki Takeuchi">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/haruki-nz-win.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -267,7 +297,7 @@
       </div>
     </a>
 
-    <a href="news/onitsuka-saga-toyota.html" class="nw-card" data-cat="news">
+    <a href="news/onitsuka-saga-toyota.html" class="nw-card" data-cat="news" data-athlete="Miyabi Onitsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/miyabi-saga-toyota.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -279,7 +309,7 @@
       </div>
     </a>
 
-    <a href="news/nakada-maquia-2026.html" class="nw-card" data-cat="media">
+    <a href="news/nakada-maquia-2026.html" class="nw-card" data-cat="media" data-athlete="Ayu Nakada">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/ayu-maquia.jpg');background-size:cover;background-position:75% 20%;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -291,7 +321,7 @@
       </div>
     </a>
 
-    <a href="news/shiji-cbc-hanasaka.html" class="nw-card" data-cat="media">
+    <a href="news/shiji-cbc-hanasaka.html" class="nw-card" data-cat="media" data-athlete="Gunjo Shiji">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/gunjo-cbc-hanasaka.jpg');background-size:cover;background-position:20% 25%;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -303,7 +333,7 @@
       </div>
     </a>
 
-    <a href="news/shiji-kyoka-shitei-2026.html" class="nw-card" data-cat="news">
+    <a href="news/shiji-kyoka-shitei-2026.html" class="nw-card" data-cat="news" data-athlete="Gunjo Shiji">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/gunjo-celemony.jpg');background-size:cover;background-position:center 20%;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -315,7 +345,7 @@
       </div>
     </a>
 
-    <a href="news/nishimoto-chidorikamaitachi.html" class="nw-card" data-cat="media">
+    <a href="news/nishimoto-chidorikamaitachi.html" class="nw-card" data-cat="media" data-athlete="Naru Nishimoto">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/naru-chidorikamaitachi.jpeg');background-size:cover;background-position:70% 15%;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -327,7 +357,7 @@
       </div>
     </a>
 
-    <a href="news/nishimoto-teleq-barisugo.html" class="nw-card" data-cat="media">
+    <a href="news/nishimoto-teleq-barisugo.html" class="nw-card" data-cat="media" data-athlete="Naru Nishimoto">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/naru-barisugo.jpg');background-size:cover;background-position:25% 15%;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -339,7 +369,7 @@
       </div>
     </a>
 
-    <a href="news/nakada-contract-renewal-2026.html" class="nw-card" data-cat="news">
+    <a href="news/nakada-contract-renewal-2026.html" class="nw-card" data-cat="news" data-athlete="Ayu Nakada">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/nakada-contract-renewal.jpg');background-size:cover;background-position:center 25%;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -351,7 +381,7 @@
       </div>
     </a>
 
-    <a href="news/kishi-ray-2026.html" class="nw-card" data-cat="media">
+    <a href="news/kishi-ray-2026.html" class="nw-card" data-cat="media" data-athlete="Yuki Kishi">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/yuki-ray.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -363,7 +393,7 @@
       </div>
     </a>
 
-    <a href="news/nishimoto-tedxapu.html" class="nw-card" data-cat="event">
+    <a href="news/nishimoto-tedxapu.html" class="nw-card" data-cat="event" data-athlete="Naru Nishimoto">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/naru-tedxapu.png');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -375,7 +405,7 @@
       </div>
     </a>
 
-    <a href="news/onitsuka-themonsters.html" class="nw-card" data-cat="event">
+    <a href="news/onitsuka-themonsters.html" class="nw-card" data-cat="event" data-athlete="Miyabi Onitsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/miyabi-popmart.jpg');background-size:cover;background-position:center 15%;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -387,7 +417,7 @@
       </div>
     </a>
 
-    <a href="news/otsuka-themonsters.html" class="nw-card" data-cat="event">
+    <a href="news/otsuka-themonsters.html" class="nw-card" data-cat="event" data-athlete="Takeru Otsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/takeru-popmart.jpg');background-size:cover;background-position:center 15%;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -399,7 +429,7 @@
       </div>
     </a>
 
-    <a href="news/onitsuka-oura-ring5.html" class="nw-card" data-cat="event">
+    <a href="news/onitsuka-oura-ring5.html" class="nw-card" data-cat="event" data-athlete="Miyabi Onitsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/miyabi-oura.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -411,7 +441,7 @@
       </div>
     </a>
 
-    <a href="news/nishimoto-ekc-2026.html" class="nw-card" data-cat="result">
+    <a href="news/nishimoto-ekc-2026.html" class="nw-card" data-cat="result" data-athlete="Naru Nishimoto">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/naru-ekc.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -423,7 +453,7 @@
       </div>
     </a>
 
-    <a href="news/nishimoto-fbs-fukuokakun.html" class="nw-card" data-cat="media">
+    <a href="news/nishimoto-fbs-fukuokakun.html" class="nw-card" data-cat="media" data-athlete="Naru Nishimoto">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/naru-FBS-Fukuokakun.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -435,7 +465,7 @@
       </div>
     </a>
 
-    <a href="news/nishimoto-rkb-tadaima.html" class="nw-card" data-cat="media">
+    <a href="news/nishimoto-rkb-tadaima.html" class="nw-card" data-cat="media" data-athlete="Naru Nishimoto">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/naru-rkb-tadaima.jpg');background-size:cover;background-position:center top;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -447,7 +477,7 @@
       </div>
     </a>
 
-    <a href="news/onitsuka-wings-for-life.html" class="nw-card" data-cat="event">
+    <a href="news/onitsuka-wings-for-life.html" class="nw-card" data-cat="event" data-athlete="Miyabi Onitsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/wflwr.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -459,7 +489,7 @@
       </div>
     </a>
 
-    <a href="news/otsuka-wings-for-life.html" class="nw-card" data-cat="event">
+    <a href="news/otsuka-wings-for-life.html" class="nw-card" data-cat="event" data-athlete="Takeru Otsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/wflwr.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -485,7 +515,7 @@
       </div>
     </a>
 
-    <a href="news/nakada-oofos-popup.html" class="nw-card" data-cat="event">
+    <a href="news/nakada-oofos-popup.html" class="nw-card" data-cat="event" data-athlete="Ayu Nakada">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/ayu-oofos.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -497,7 +527,7 @@
       </div>
     </a>
 
-    <a href="news/sugi-oofos-popup.html" class="nw-card" data-cat="event">
+    <a href="news/sugi-oofos-popup.html" class="nw-card" data-cat="event" data-athlete="Takuma Sugi">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/takuma-oofos.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -509,7 +539,7 @@
       </div>
     </a>
 
-    <a href="news/shiji-cbc-chanto.html" class="nw-card" data-cat="media">
+    <a href="news/shiji-cbc-chanto.html" class="nw-card" data-cat="media" data-athlete="Gunjo Shiji">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/shiji-cbc-chanto.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -521,7 +551,7 @@
       </div>
     </a>
 
-    <a href="news/onitsuka-michael-kors.html" class="nw-card" data-cat="event">
+    <a href="news/onitsuka-michael-kors.html" class="nw-card" data-cat="event" data-athlete="Miyabi Onitsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/onitsuka-michael-kors.jpg');background-size:cover;background-position:center top;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -533,7 +563,7 @@
       </div>
     </a>
 
-    <a href="news/takeuchi-fanatics.html" class="nw-card" data-cat="event">
+    <a href="news/takeuchi-fanatics.html" class="nw-card" data-cat="event" data-athlete="Haruki Takeuchi">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/takeuchi-fanatics.jpg');background-size:cover;background-position:top;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -545,7 +575,7 @@
       </div>
     </a>
 
-    <a href="news/shiji-wst-sao-paulo.html" class="nw-card" data-cat="result">
+    <a href="news/shiji-wst-sao-paulo.html" class="nw-card" data-cat="result" data-athlete="Gunjo Shiji">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/shiji-wst-sao-paulo.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -557,7 +587,7 @@
       </div>
     </a>
 
-    <a href="news/otsuka-swatch-nines.html" class="nw-card" data-cat="event">
+    <a href="news/otsuka-swatch-nines.html" class="nw-card" data-cat="event" data-athlete="Takeru Otsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/otsuka-swatch-nines.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -569,7 +599,7 @@
       </div>
     </a>
 
-    <a href="news/onitsuka-swatch-nines.html" class="nw-card" data-cat="event">
+    <a href="news/onitsuka-swatch-nines.html" class="nw-card" data-cat="event" data-athlete="Miyabi Onitsuka">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/onitsuka-swatch-nines.jpg');background-size:cover;background-position:top;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -581,7 +611,7 @@
       </div>
     </a>
 
-    <a href="news/kishi-tbs-challenge.html" class="nw-card" data-cat="media">
+    <a href="news/kishi-tbs-challenge.html" class="nw-card" data-cat="media" data-athlete="Yuki Kishi">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/yuki-TBS.jpeg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -593,7 +623,7 @@
       </div>
     </a>
 
-    <a href="news/kishi-joins.html" class="nw-card" data-cat="news">
+    <a href="news/kishi-joins.html" class="nw-card" data-cat="news" data-athlete="Yuki Kishi">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/kishi-joins.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -605,7 +635,7 @@
       </div>
     </a>
 
-    <a href="news/wakushima-joins.html" class="nw-card" data-cat="news">
+    <a href="news/wakushima-joins.html" class="nw-card" data-cat="news" data-athlete="Cool Wakushima">
       <div class="nw-card-thumb">
         <div class="nw-card-thumb-bg" style="background-image:url('images/news/wakushima-joins.jpg');background-size:cover;background-position:center;"></div>
         <div class="nw-card-hover"><div class="nw-card-read">Read Article →</div></div>
@@ -647,16 +677,33 @@
 
 <script src="js/main.js"></script>
 <script>
+  const athleteFilter = document.getElementById('athleteFilter');
+
+  function applyNewsFilters() {
+    const activePill = document.querySelector('.nw-pill.active');
+    const cat = activePill ? activePill.dataset.filter : 'all';
+    const athlete = athleteFilter ? athleteFilter.value : 'all';
+    document.querySelectorAll('.nw-card').forEach(card => {
+      const matchesCat = (cat === 'all' || card.dataset.cat === cat);
+      const matchesAthlete = (athlete === 'all' || card.dataset.athlete === athlete);
+      card.style.display = (matchesCat && matchesAthlete) ? '' : 'none';
+    });
+  }
+
   document.querySelectorAll('.nw-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       document.querySelectorAll('.nw-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
-      const f = pill.dataset.filter;
-      document.querySelectorAll('.nw-card').forEach(card => {
-        card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
-      });
+      applyNewsFilters();
     });
   });
+
+  if (athleteFilter) {
+    athleteFilter.addEventListener('change', () => {
+      athleteFilter.classList.toggle('active', athleteFilter.value !== 'all');
+      applyNewsFilters();
+    });
+  }
 </script>
 </body>
 </html>
