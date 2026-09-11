@@ -82,7 +82,7 @@
       .sb-arrow { padding-right:0.8rem; align-self:center; }
     }
 
-    .nw-scroll-header { display:flex;align-items:center;justify-content:space-between;padding:2rem 5vw 1rem; }
+    .nw-scroll-header { display:flex;align-items:center;justify-content:space-between;padding:2rem 5vw 1rem;scroll-margin-top:96px; }
     .nw-scroll-label { font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,242,238,0.25); }
     .nw-scroll-hint { font-family:var(--font-mono);font-size:0.56rem;color:rgba(245,242,238,0.2);letter-spacing:0.08em;display:flex;align-items:center;gap:0.5rem; }
 
@@ -702,6 +702,12 @@
     athleteFilter.addEventListener('change', () => {
       athleteFilter.classList.toggle('active', athleteFilter.value !== 'all');
       applyNewsFilters();
+      if (athleteFilter.value !== 'all') {
+        const target = document.querySelector('.nw-scroll-header');
+        if (target && target.getBoundingClientRect().top > window.innerHeight * 0.3) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
     });
   }
 </script>
