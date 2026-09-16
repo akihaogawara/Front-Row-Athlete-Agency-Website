@@ -30,7 +30,11 @@
     .ap-inquire-btn { display: block; width: 100%; text-align: center; background: var(--lime); color: var(--void); font-family: 'Fira Code', monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-decoration: none; padding: 0.9rem 1rem; transition: opacity 0.2s; }
     .ap-inquire-btn:hover { opacity: 0.85; }
     .ap-bio { font-family: 'Noto Sans JP', sans-serif; font-size: 0.95rem; line-height: 1.9; color: rgba(245,242,238,0.8); margin-bottom: 4rem; }
-    .ap-results-title { font-family: 'Fira Code', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--gray-2); }
+    .ap-results-title { font-family: 'Fira Code', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--gray-2); }
+    .ap-results-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .ap-results-tab { font-family: 'Fira Code', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,242,238,0.4); padding: 0.4rem 1rem; border: 1px solid rgba(245,242,238,0.15); border-radius: 100px; background: none; cursor: pointer; transition: all 0.2s; }
+    .ap-results-tab.active { background: var(--lime); color: var(--void); border-color: var(--lime); }
+    .ap-results-tab:hover:not(.active) { color: var(--cream); border-color: rgba(245,242,238,0.3); }
     .ap-year-block { margin-bottom: 2rem; }
     .ap-year { font-family: 'Archivo Black', sans-serif; font-size: 0.85rem; color: rgba(245,242,238,0.35); margin-bottom: 0.6rem; }
     .ap-result-item { font-family: 'Inter', sans-serif; font-size: 0.88rem; color: rgba(245,242,238,0.7); padding: 0.45rem 0; border-bottom: 1px solid rgba(245,242,238,0.06); line-height: 1.5; }
@@ -117,18 +121,22 @@
     </div>
     <div class="ap-results">
       <div class="ap-results-title">戦績 / Highlighted Results</div>
+      <div class="ap-results-tabs">
+        <button class="ap-results-tab active" data-tab="career">経歴</button>
+        <button class="ap-results-tab" data-tab="media">メディア出演</button>
+      </div>
       <div class="ap-year-block">
         <div class="ap-year">2026</div>
         <div class="ap-result-item">European Kendama Championship - フリースタイル部門 2位</div>
-        <div class="ap-result-item">2月 RKB毎日放送「タダイマ！」出演</div>
-        <div class="ap-result-item">5月 FBS福岡放送「福岡くん。」出演</div>
+        <div class="ap-result-item" data-type="media">RKB毎日放送「タダイマ！」出演</div>
+        <div class="ap-result-item" data-type="media">FBS福岡放送「福岡くん。」出演</div>
         <div class="ap-result-item">6月 TEDxAPU（立命館アジア太平洋大学） イベント出演</div>
-        <div class="ap-result-item">6月 テレQ「ばりすGooooo！」出演</div>
-        <div class="ap-result-item">7月 日テレ「千鳥かまいたちゴールデンアワー」スタジオ出演</div>
+        <div class="ap-result-item" data-type="media">テレQ「ばりすGooooo！」出演</div>
+        <div class="ap-result-item" data-type="media">日テレ「千鳥かまいたちゴールデンアワー」スタジオ出演</div>
       </div>
       <div class="ap-year-block">
         <div class="ap-year">2025</div>
-        <div class="ap-result-item">NHK『沼にハマってきいてみた』スタジオ出演</div>
+        <div class="ap-result-item" data-type="media">NHK『沼にハマってきいてみた』スタジオ出演</div>
         <div class="ap-result-item">5月 European Kendama Championship - 最年少出場</div>
         <div class="ap-result-item">11月 KENDAMA WORLD CUP 2025 - 総合10位 / ９歳以下の部 総合1位</div>
         <div class="ap-result-item">11月 CHIMERA FREESTYLE KENDAMA WORLD CHAMPIONSHIP - オープン部門4位</div>
@@ -174,5 +182,30 @@
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script>
+  (function() {
+    var tabs = document.querySelectorAll('.ap-results-tab');
+    function applyTab(type) {
+      document.querySelectorAll('.ap-year-block').forEach(function(block) {
+        var anyVisible = false;
+        block.querySelectorAll('.ap-result-item').forEach(function(item) {
+          var isMedia = item.dataset.type === 'media';
+          var show = (type === 'media') ? isMedia : !isMedia;
+          item.style.display = show ? '' : 'none';
+          if (show) anyVisible = true;
+        });
+        block.style.display = anyVisible ? '' : 'none';
+      });
+    }
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        tabs.forEach(function(t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        applyTab(tab.dataset.tab);
+      });
+    });
+    applyTab('career');
+  })();
+</script>
 </body>
 </html>
