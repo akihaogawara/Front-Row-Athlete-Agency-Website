@@ -144,6 +144,7 @@
     <li><a href="sponsors.html">For Brands</a></li>
     <li><a href="news.html">News &amp; Works</a></li>
     <li><a href="index.html#about">About</a></li>
+    <li><a href="house/index.html">House</a></li>
     <li><a href="company.html">Company</a></li>
     <li><a href="contact.html" class="nav-cta" style="background: var(--white); color: var(--void);">Contact</a></li>
   </ul>
@@ -158,6 +159,7 @@
     <a href="sponsors.html" class="mobile-menu-link">For Brands</a>
     <a href="news.html" class="mobile-menu-link">News &amp; Works</a>
     <a href="index.html#about" class="mobile-menu-link">About</a>
+    <a href="house/index.html" class="mobile-menu-link">House</a>
     <a href="company.html" class="mobile-menu-link">Company</a>
     <a href="contact.html" class="mobile-menu-link cta">Contact</a>
   </nav>
@@ -194,6 +196,8 @@
     <div>
       <form id="contact-form" class="contact-form-section" novalidate>
         <input type="hidden" id="inquiry-type" name="inquiry_type" value="brand">
+        <input type="hidden" id="inquiry-source" name="source" value="">
+        <p id="house-note" style="display: none; margin: 0 0 1.5rem; padding: 0.9rem 1.1rem; border: 1px solid rgba(245,242,238,0.25); border-radius: var(--r-sm); font-size: 0.85rem; line-height: 1.7;">FRONT ROW HOUSE（スポーツ・ウェルネスのイベント／アクティベーション）についてのお問い合わせとして承ります。</p>
 
         <!-- Name row -->
         <div class="form-row">
@@ -370,6 +374,14 @@ const trackParam = urlParams.get('track');
 if (trackParam) {
   const trackBtn = document.querySelector(`[data-track="${trackParam}"]`);
   if (trackBtn) selectTrack(trackBtn, trackParam);
+}
+
+// FRONT ROW HOUSE inquiries
+if (urlParams.get('from') === 'house') {
+  document.getElementById('inquiry-source').value = 'FRONT ROW HOUSE';
+  document.getElementById('house-note').style.display = '';
+  const msg = document.getElementById('message');
+  if (msg) msg.placeholder = 'ご検討中の施策（例：コミュニティイベント、メディア発表会、ポップアップなど）、時期、規模などをご記入ください...';
 }
 
 // Pre-select athlete from URL param

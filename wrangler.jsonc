@@ -3,6 +3,7 @@
   "name": "front-row-athlete-agency-website",
   "compatibility_date": "2026-09-03",
   "workers_dev": false,
+  "preview_urls": true,
   "observability": {
     "enabled": true
   },

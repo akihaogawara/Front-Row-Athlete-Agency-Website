@@ -1,1 +1,12 @@
 .git
+.gitignore
+.assetsignore
+.wrangler
+.DS_Store
+**/.DS_Store
+wrangler.jsonc
+netlify.toml
+CLAUDE.md
+PUBLISHING.md
+_design-*.html
+images/backup_with_audio
